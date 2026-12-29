@@ -1,0 +1,70 @@
+== route1 stage8 fast chain (tid=18669)
+== 阶段 0：准备
+  fds trigger=3 synth=4 tracing=5 raw=6 xko=7
+  enable_event: kmalloc=25 kmem_cache_alloc=34
+  after clear: kn=0 seen=0
+  synth pre-write 'x' -> -1 errno=22 (expect -1 EINVAL)
+== 阶段 1：cred/tsec 泄漏
+  attempt 0: cred=0xffffff88217eb600 tsec=0xffffff892ced0700 V=0xffffff88217eb598 v_ok=1
+  perf_event_open(regs=0x7fff) fd=8 errno=0
+  perf_event_open(regs=0x1) fd=9 errno=0
+  perf_event_open(regs=0x1) fd=10 errno=0
+  perf_event_open(regs=0x1) fd=11 errno=0
+  perf_event_open(regs=0x1) fd=12 errno=0
+  perf_event_open(regs=0x1) fd=13 errno=0
+  perf_event_open(regs=0x1) fd=14 errno=0
+  perf_event_open(regs=0x1) fd=15 errno=0
+  perf_event_open(regs=0x1) fd=16 errno=0
+  perf_event_open(regs=0x1) fd=17 errno=0
+  perf_event_open(regs=0x1) fd=18 errno=0
+  perf_event_open(regs=0x1) fd=19 errno=0
+== Round 1: cred 覆盖
+  NAME_J var=a
+  T1 write=304 errno=0 (expect 304)
+  burner: burn=187 slab=0xffffff8b69e8a000 run=16
+  fill: round=0 it=9 slab=0xffffff8b69e8a000 i=28 slots=(0xffffff8b69e8bb00,0xffffff8b69e8bc00,0xffffff8b69e8bd00)
+  probe P fd=218 ptr=0xffffff8b69e8a800 same_slab=1
+  6step: synth=-1/22 mmap=0x7a19365000/0 T2=304/0 | E1@i-1(0xffffff8b69e8bb00)=HIT map@P(0xffffff8b69e8a800)=HIT
+  faults(62): ENABLE=0/0 euid=0 uid=2
+  close_round_fds: closed 7/11
+== 触发节点 A
+  finit_module -> -1 errno=1
+    avc72: ptr=0xffffff88ff87c120 cs=0xffffffdc8ac8800c low21=0x8800c
+  node A: r=-1 errno=1 n8800c=1 n8863c=0
+  nodeA=0xffffff88ff87c120 V2A=0xffffff88ff87c11c v2_ok=1
+== flip round: NAME_K var=b target=0xffffff88ff87c120 V2=0xffffff88ff87c11c v2_ok=1
+  T1 write=304 errno=0 (expect 304)
+  burner: burn=26 slab=0xffffff892fd4c000 run=16
+  fill: round=0 it=10 slab=0xffffff892fd4c000 i=28 slots=(0xffffff892fd4db00,0xffffff892fd4dc00,0xffffff892fd4dd00)
+  probe P fd=246 ptr=0xffffff892fd4c800 same_slab=1
+  6step: synth=-1/22 mmap=0x7a19365000/0 T2=304/0 | E1@i-1(0xffffff892fd4db00)=HIT map@P(0xffffff892fd4c800)=HIT
+  faults(343): ENABLE=0/0 euid=0 uid=2
+  close_round_fds: closed 8/12
+== verify A (iter 0)
+  finit_module -> -1 errno=13
+    avc72: ptr=0xffffff88ff87ce10 cs=0xffffffdc8ac8863c low21=0x8863c
+    avc72: ptr=0xffffff88ff87c318 cs=0xffffffdc8ac8800c low21=0x8800c
+  verify A: r=-1 errno=13 n8800c=1 n8863c=1
+  nodeB=0xffffff88ff87c318 V2B=0xffffff88ff87c314 v2_ok=1
+== flip round: NAME_L var=c target=0xffffff88ff87c318 V2=0xffffff88ff87c314 v2_ok=1
+  T1 write=304 errno=0 (expect 304)
+  burner: burn=27 slab=0xffffff8975ae6000 run=16
+  fill: round=0 it=6 slab=0xffffff8975ae6000 i=8 slots=(0xffffff8975ae6700,0xffffff8975ae6800,0xffffff8975ae6900)
+  probe P fd=270 ptr=0xffffff8975ae6c00 same_slab=1
+  6step: synth=-1/22 mmap=0x7a19365000/0 T2=304/0 | E1@i-1(0xffffff8975ae6700)=HIT map@P(0xffffff8975ae6c00)=HIT
+  faults(343): ENABLE=0/0 euid=0 uid=2
+  close_round_fds: closed 4/8
+== verify B (iter 1)
+  finit_module -> 0 errno=0
+    avc72: ptr=0xffffff88ff87c3a8 cs=0xffffffdc8ac8863c low21=0x8863c
+    avc72: ptr=0xffffff8adc0c3798 cs=0xffffffdc8ac5cb10 low21=0x5cb10
+    avc72: ptr=0xffffff8adc0c3678 cs=0xffffffdc8ac5cb10 low21=0x5cb10
+    avc72: ptr=0xffffff881dd95a68 cs=0xffffffdc8ac5cb10 low21=0x5cb10
+    avc72: ptr=0xffffff8950de2828 cs=0xffffffdc8ac5cb10 low21=0x5cb10
+    avc72: ptr=0xffffff8950de2168 cs=0xffffffdc8ac5cb10 low21=0x5cb10
+    avc72: ptr=0xffffff8950de2438 cs=0xffffffdc8ac5cb10 low21=0x5cb10
+  verify B: r=0 errno=0 n8800c=0 n8863c=1
+  *** finit_module = 0 — SUCCESS ***
+  /proc/modules len=2047 has_mini=1
+  enforce=1== cleanup: tracing_on 恢复 0
+== done
