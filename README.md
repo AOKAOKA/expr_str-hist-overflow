@@ -120,6 +120,13 @@ do not own.
 - 2026-12-29: independent exploit chain developed and tested on HONOR WIN RT
   (6.6.118); writeup and PoC published (this repository)
 
+## Ports & extensions
+
+- **HONOR Magic7 Pro (6.6.139-g160)** — enforcing-only chain extended to
+  KernelSU late-load and manager takeover, 270 ms cold boot:
+  [`ports/honor-magic7-pro-6.6.139-g160/README.md`](ports/honor-magic7-pro-6.6.139-g160/README.md)
+  (mirror: [fvhfn-ai/expr-str-g160-enforcing-chain](https://github.com/fvhfn-ai/expr-str-g160-enforcing-chain))
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

@@ -104,6 +104,13 @@ PoC 常量（call_site 低 21 位、结构体偏移）针对上述内核构建�
 - 2026-11-23：stable 回移植 `a9522d5d5d21`，**v6.6.163**
 - 2026-12-29：独立完成利用链并在荣耀 WIN RT（6.6.118）真机验证；发布本仓库
 
+## 移植与扩展
+
+- **荣耀 Magic7 Pro（6.6.139-g160）** — 全程 enforcing 链扩展到 KernelSU
+  late-load 与管理器接管，冷启动 270 ms：
+  [`ports/honor-magic7-pro-6.6.139-g160/README.zh-CN.md`](ports/honor-magic7-pro-6.6.139-g160/README.zh-CN.md)
+  （镜像：[fvhfn-ai/expr-str-g160-enforcing-chain](https://github.com/fvhfn-ai/expr-str-g160-enforcing-chain)）
+
 ## 许可
 
 MIT — 见 [LICENSE](LICENSE)。
